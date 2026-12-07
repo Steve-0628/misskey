@@ -32,7 +32,7 @@ export class AuthenticateService implements OnApplicationShutdown {
 
 		private cacheService: CacheService,
 	) {
-		this.appCache = new MemoryKVCache<App>(Infinity);
+		this.appCache = new MemoryKVCache<App>(1000 * 60 * 60 * 24 * 7); // 1w
 	}
 
 	@bindThis
