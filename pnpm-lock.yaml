@@ -716,8 +716,8 @@ importers:
         specifier: 0.0.10
         version: 0.0.10
       slacc-linux-arm64-gnu:
-        specifier: 0.0.10
-        version: 0.0.10
+        specifier: 0.3.0
+        version: 0.3.0
       slacc-linux-arm64-musl:
         specifier: 0.0.10
         version: 0.0.10
@@ -9228,6 +9228,13 @@ packages:
   slacc-linux-arm64-gnu@0.0.10:
     resolution: {integrity: sha512-qXrNWSINXOjHRO3c9idGm8DeOAjAjG1xHY8WiplCoHWgsZf3E7V+sPhWqRUaGQEvftsJg40+cFYREBaLQhpAVQ==}
     engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  slacc-linux-arm64-gnu@0.3.0:
+    resolution: {integrity: sha512-ExmwvAwTi90cgOP79QEH7rGIqMXVsWEHozy1EcJHQmeUrarPm0uqOR1mw4nAlvbPivWuln3JRXwyS9R6igyEPA==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
@@ -20708,6 +20715,9 @@ snapshots:
     optional: true
 
   slacc-linux-arm64-gnu@0.0.10:
+    optional: true
+
+  slacc-linux-arm64-gnu@0.3.0:
     optional: true
 
   slacc-linux-arm64-musl@0.0.10:
