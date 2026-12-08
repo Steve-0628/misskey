@@ -456,8 +456,8 @@ importers:
         specifier: https://github.com/misskey-dev/sharp-read-bmp#02d9dc189fa7df0c4bea09330be26741772dac01
         version: https://codeload.github.com/misskey-dev/sharp-read-bmp/tar.gz/02d9dc189fa7df0c4bea09330be26741772dac01
       slacc:
-        specifier: 0.0.10
-        version: 0.0.10
+        specifier: 0.3.0
+        version: 0.3.0
       strict-event-emitter-types:
         specifier: 2.0.0
         version: 2.0.0
@@ -9190,9 +9190,21 @@ packages:
     cpu: [arm]
     os: [android]
 
+  slacc-android-arm-eabi@0.3.0:
+    resolution: {integrity: sha512-DvFJo16ArKeKeQkBjAtVkKcIdnJ/bDgz/Qc0GW4qkQiCelSOkagWxdWgPx13CHVdrVgd9yH6G3pz3/gaxTOpCw==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
+    cpu: [arm]
+    os: [android]
+
   slacc-android-arm64@0.0.10:
     resolution: {integrity: sha512-guVp88sW+4j1clTSXMzyDJHG8ondVnd8/FMKXIOfzKCEwSwX3uBxsuyHqtGvXkEwyZAGsBUy13Ei/PZAwElwYA==}
     engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [android]
+
+  slacc-android-arm64@0.3.0:
+    resolution: {integrity: sha512-3/EpyqVibGXmoptY4M/j4rz8KVQPxk5Ov9Z2TnDlzYymGWH/U8huZEhoIPou8MTn/N+fuOOQNWqM9JEyozdXTw==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
     cpu: [arm64]
     os: [android]
 
@@ -9202,14 +9214,31 @@ packages:
     cpu: [arm64]
     os: [darwin]
 
+  slacc-darwin-arm64@0.3.0:
+    resolution: {integrity: sha512-lrr3uhraH+lS7gcahC8c7224oJiQdTHCyHk1GdgmTsSqDLJLy8W1XKIG1rB0p3IOEScUszXe5vrOXMX9Y+h+/w==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
+    cpu: [arm64]
+    os: [darwin]
+
   slacc-darwin-universal@0.0.10:
     resolution: {integrity: sha512-x5kEqRMTEQTi3NCufPEukWvaWqcOL+7EkP18ZCCiajcWH83jWnT8DOSGOmmLYdrXd0B7ZZcbd8GyLp3i5zu8PA==}
     engines: {node: '>= 10'}
     os: [darwin]
 
+  slacc-darwin-universal@0.3.0:
+    resolution: {integrity: sha512-3Y1j7inaBX+MI0pChZvW1UW1U8rcvcUvQdYJ9puDLKXI9wmb18e7/UjaDKkCfLaUUDlD+Oc1++oRv6G+6xDp0w==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
+    os: [darwin]
+
   slacc-darwin-x64@0.0.10:
     resolution: {integrity: sha512-5gQYboy/4T6Bj3sVXiCpM3EvF1sK/Zx1Nq5YBMUuYb2GzrIwywghHbCD6bK4JYGvNsLN7r4PC45ZUB4gVkU8yA==}
     engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [darwin]
+
+  slacc-darwin-x64@0.3.0:
+    resolution: {integrity: sha512-CWUICY4yOVMWjDrCkcVOw9o6s1JS78CDJseWdjQ47H5lf+TfzIXfudHifrm5/LUt4sZhDzLZv7j5hD7YIFxhwQ==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
     cpu: [x64]
     os: [darwin]
 
@@ -9219,15 +9248,34 @@ packages:
     cpu: [x64]
     os: [freebsd]
 
+  slacc-freebsd-x64@0.3.0:
+    resolution: {integrity: sha512-dFwD8N6ztOdovp0CGCxf1dNgVk7Mth84bWN64JFvplH9GVeGTh0XvEv5BUf0EUlwQw2mBCcWRRrVquarDkKNKw==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
+    cpu: [x64]
+    os: [freebsd]
+
   slacc-linux-arm-gnueabihf@0.0.10:
     resolution: {integrity: sha512-9lTM3DGtISQlZYSKrMuQyKCiUnHYRcy04mY6HF1ywYcQ2sqfv3bKEnrypVewepIFUtytlIGzkgpiUAk/ghYGoA==}
     engines: {node: '>= 10'}
     cpu: [arm]
     os: [linux]
 
+  slacc-linux-arm-gnueabihf@0.3.0:
+    resolution: {integrity: sha512-At5nSl/YSFsBaEQj3nW0+v6u7JuoiicpmYNBZWZ2czsuDhsmvgH9GQt3/kUX8SMe+IoJxL9pEAhauexzYZJqVg==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
+    cpu: [arm]
+    os: [linux]
+
   slacc-linux-arm64-gnu@0.0.10:
     resolution: {integrity: sha512-qXrNWSINXOjHRO3c9idGm8DeOAjAjG1xHY8WiplCoHWgsZf3E7V+sPhWqRUaGQEvftsJg40+cFYREBaLQhpAVQ==}
     engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  slacc-linux-arm64-gnu@0.3.0:
+    resolution: {integrity: sha512-ExmwvAwTi90cgOP79QEH7rGIqMXVsWEHozy1EcJHQmeUrarPm0uqOR1mw4nAlvbPivWuln3JRXwyS9R6igyEPA==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
@@ -9239,9 +9287,23 @@ packages:
     os: [linux]
     libc: [musl]
 
+  slacc-linux-arm64-musl@0.3.0:
+    resolution: {integrity: sha512-0DwV50Mv2iRRHfEaTDQJFxng3z+O6HVrjLGEP4tyaHYe7mfqJh1j2+B8uFfgsQ/r8vIR/ND9nu2XQJ0XNfG7DQ==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
   slacc-linux-x64-gnu@0.0.10:
     resolution: {integrity: sha512-BxxvylF9zlOLRLCpiyMvKTIUpdLlpetNBJ+DSMDh5+Ggq+AmQz2NUGawmcBJw58F8nMCj9TpWLlGNWc2AuY+JQ==}
     engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  slacc-linux-x64-gnu@0.3.0:
+    resolution: {integrity: sha512-j0HKmzJGNpGeoU63Dqs9j+RvA5ER5sdeqan3Ejsy59+soalRH/rfPAnMc82+oeF22Q/Ld18qI70TWApITPnrXw==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
@@ -9253,9 +9315,22 @@ packages:
     os: [linux]
     libc: [glibc]
 
+  slacc-linux-x64-musl@0.3.0:
+    resolution: {integrity: sha512-zCDCqkVEkNNRGvQLe9waltk8S85GCnyQyOHvJOu15wJyjdmXHpOtOsRhj8GwPTtqj6VqFhT0hmO0jM1uy1hLPw==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
   slacc-win32-arm64-msvc@0.0.10:
     resolution: {integrity: sha512-1CHPLiDB4exzFyT5ndtJDsRRhBxNg8mGz6I6eJEMjelGkJR2KZPT9LZuby/1bS/bcVOr7zuJvGNfbEGBeHRwPQ==}
     engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [win32]
+
+  slacc-win32-arm64-msvc@0.3.0:
+    resolution: {integrity: sha512-jVk3HZeqh0gtHapeJxX0KUz3KyfsMD/8eLN1Ahdfig5+BxpN4Bn7CH+DixH+dNq/313UoAMjnhEC8sANmFTKwQ==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
     cpu: [arm64]
     os: [win32]
 
@@ -9265,9 +9340,15 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  slacc@0.0.10:
-    resolution: {integrity: sha512-2jgms2/4mLr1AMq4oloAwPdKQK9RQvgmoEpMIxvC+HeHMwCR0XxB7gr/rKo4iLOKJ6gx02mnBU0JHWcTIonpmA==}
-    engines: {node: '>= 10'}
+  slacc-win32-x64-msvc@0.3.0:
+    resolution: {integrity: sha512-kJ6xOdlhIKySBQP9zKrM10yAfRv0AVYU2v5tewmaiG2DyjRUIvPtGNoWft6zsD7JjL6oPN6+LZZ0xpn5yHSWtA==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
+    cpu: [x64]
+    os: [win32]
+
+  slacc@0.3.0:
+    resolution: {integrity: sha512-pStSlRIbNQy15g+vKWf4JL9tnUFdEopu5YCjniblDzjHtAhzCo9Uf7OgTyBkKhBhtBn8bqhPbKVJQB6o7YFGcQ==}
+    engines: {node: '>=24 || ^23.6.0 || ^22.14.0'}
 
   slash@3.0.0:
     resolution: {integrity: sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q==}
@@ -20689,57 +20770,96 @@ snapshots:
   slacc-android-arm-eabi@0.0.10:
     optional: true
 
+  slacc-android-arm-eabi@0.3.0:
+    optional: true
+
   slacc-android-arm64@0.0.10:
+    optional: true
+
+  slacc-android-arm64@0.3.0:
     optional: true
 
   slacc-darwin-arm64@0.0.10:
     optional: true
 
+  slacc-darwin-arm64@0.3.0:
+    optional: true
+
   slacc-darwin-universal@0.0.10:
+    optional: true
+
+  slacc-darwin-universal@0.3.0:
     optional: true
 
   slacc-darwin-x64@0.0.10:
     optional: true
 
+  slacc-darwin-x64@0.3.0:
+    optional: true
+
   slacc-freebsd-x64@0.0.10:
+    optional: true
+
+  slacc-freebsd-x64@0.3.0:
     optional: true
 
   slacc-linux-arm-gnueabihf@0.0.10:
     optional: true
 
+  slacc-linux-arm-gnueabihf@0.3.0:
+    optional: true
+
   slacc-linux-arm64-gnu@0.0.10:
+    optional: true
+
+  slacc-linux-arm64-gnu@0.3.0:
     optional: true
 
   slacc-linux-arm64-musl@0.0.10:
     optional: true
 
+  slacc-linux-arm64-musl@0.3.0:
+    optional: true
+
   slacc-linux-x64-gnu@0.0.10:
+    optional: true
+
+  slacc-linux-x64-gnu@0.3.0:
     optional: true
 
   slacc-linux-x64-musl@0.0.10:
     optional: true
 
+  slacc-linux-x64-musl@0.3.0:
+    optional: true
+
   slacc-win32-arm64-msvc@0.0.10:
+    optional: true
+
+  slacc-win32-arm64-msvc@0.3.0:
     optional: true
 
   slacc-win32-x64-msvc@0.0.10:
     optional: true
 
-  slacc@0.0.10:
+  slacc-win32-x64-msvc@0.3.0:
+    optional: true
+
+  slacc@0.3.0:
     optionalDependencies:
-      slacc-android-arm-eabi: 0.0.10
-      slacc-android-arm64: 0.0.10
-      slacc-darwin-arm64: 0.0.10
-      slacc-darwin-universal: 0.0.10
-      slacc-darwin-x64: 0.0.10
-      slacc-freebsd-x64: 0.0.10
-      slacc-linux-arm-gnueabihf: 0.0.10
-      slacc-linux-arm64-gnu: 0.0.10
-      slacc-linux-arm64-musl: 0.0.10
-      slacc-linux-x64-gnu: 0.0.10
-      slacc-linux-x64-musl: 0.0.10
-      slacc-win32-arm64-msvc: 0.0.10
-      slacc-win32-x64-msvc: 0.0.10
+      slacc-android-arm-eabi: 0.3.0
+      slacc-android-arm64: 0.3.0
+      slacc-darwin-arm64: 0.3.0
+      slacc-darwin-universal: 0.3.0
+      slacc-darwin-x64: 0.3.0
+      slacc-freebsd-x64: 0.3.0
+      slacc-linux-arm-gnueabihf: 0.3.0
+      slacc-linux-arm64-gnu: 0.3.0
+      slacc-linux-arm64-musl: 0.3.0
+      slacc-linux-x64-gnu: 0.3.0
+      slacc-linux-x64-musl: 0.3.0
+      slacc-win32-arm64-msvc: 0.3.0
+      slacc-win32-x64-msvc: 0.3.0
 
   slash@3.0.0: {}
 
