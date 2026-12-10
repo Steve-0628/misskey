@@ -19,7 +19,7 @@ describe('MkMediaImage', () => {
 			};
 		}
 
-		fetchMock.mockOnceIf(/^\/url?/, () => {
+		fetchMock.mockOnceIf(/\/url\?/, () => {
 			return {
 				status: 200,
 				body: JSON.stringify(summary),
@@ -174,7 +174,7 @@ describe('MkMediaImage', () => {
 
 	test('Should handle unknown URLs gracefully', async () => {
 		// Mock fetch failure or invalid response for unknown URL
-		fetchMock.mockOnceIf(/^\/url?/, () => {
+		fetchMock.mockOnceIf(/\/url\?/, () => {
 			return {
 				status: 404,
 			};
