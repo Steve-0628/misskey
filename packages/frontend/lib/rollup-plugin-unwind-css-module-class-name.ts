@@ -2,7 +2,7 @@ import { generate } from 'astring';
 import * as estree from 'estree';
 import { walk } from '../node_modules/estree-walker/src/index.js';
 import type * as estreeWalker from 'estree-walker';
-import type { Plugin } from 'vite';
+import type { Plugin } from 'vite' with { 'resolution-mode': 'import' };
 
 function isFalsyIdentifier(identifier: estree.Identifier): boolean {
 	return identifier.name === 'undefined' || identifier.name === 'NaN';
