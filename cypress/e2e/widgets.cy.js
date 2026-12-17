@@ -35,6 +35,13 @@ describe('After user signed in', () => {
 
 	function buildWidgetTest(widgetName) {
 		it(`${widgetName} widget should get added`, () => {
+			if (widgetName === 'aichan') {
+				cy.intercept('GET', /^https:\/\/misskey-dev\.github\.io\/mascot-web\//, {
+					statusCode: 200,
+					headers: { 'content-type': 'text/html' },
+					body: '<!doctype html><title>Mascot fixture</title>',
+				});
+			}
 			cy.get('[data-cy-widget-edit]').click();
 			cy.get('[data-cy-widget-select] select').select(widgetName, { force: true });
 			cy.get('[data-cy-bg]._modalBg[data-cy-transparent]').click({ multiple: true, force: true });
