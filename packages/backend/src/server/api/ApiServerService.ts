@@ -43,6 +43,7 @@ export class ApiServerService {
 	public createServer(fastify: FastifyInstance, options: FastifyPluginOptions, done: (err?: Error) => void) {
 		fastify.register(cors, {
 			origin: '*',
+			methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
 		});
 
 		fastify.register(multipart, {

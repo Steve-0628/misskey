@@ -73,10 +73,10 @@ export type Source = {
 	 * this is disabled, every request appears to originate from the proxy, so
 	 * per-IP limits apply to all users at once.
 	 *
-	 * Accepts a boolean, a number of hops to trust, or a list of addresses /
-	 * CIDR ranges of trusted proxies.
+	 * Accepts a boolean, a trusted proxy IP address or CIDR range, or a list
+	 * of trusted addresses and ranges. Legacy numeric values disable trust.
 	 */
-	trustProxy?: boolean | number | string[];
+	trustProxy?: boolean | number | string | string[];
 
 	maxFileSize?: number;
 

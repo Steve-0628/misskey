@@ -3,7 +3,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Inject, Injectable } from '@nestjs/common';
 import { createBullBoard } from '@bull-board/api';
-import { BullAdapter } from '@bull-board/api/bullAdapter.js';
+import { BullAdapter } from '@bull-board/api/bullAdapter';
 import { FastifyAdapter } from '@bull-board/fastify';
 import ms from 'ms';
 import sharp from 'sharp';
@@ -115,29 +115,6 @@ export class ClientServerService {
 		//#region Bull Dashboard
 		const bullBoardPath = '/queue';
 
-		// Authenticate
-		fastify.addHook('onRequest', async (request, reply) => {
-			// %71ueueとかでリクエストされたら困るため
-			const url = decodeURI(request.url);
-			if (url === bullBoardPath || url.startsWith(bullBoardPath + '/')) {
-				const token = request.cookies.token;
-				if (token == null) {
-					reply.code(401);
-					throw new Error('login required');
-				}
-				const user = await this.usersRepository.findOneBy({ token });
-				if (user == null) {
-					reply.code(403);
-					throw new Error('no such user');
-				}
-				const isAdministrator = await this.roleService.isAdministrator(user);
-				if (!isAdministrator) {
-					reply.code(403);
-					throw new Error('access denied');
-				}
-			}
-		});
-
 		const serverAdapter = new FastifyAdapter();
 
 		createBullBoard({
@@ -154,7 +131,17 @@ export class ClientServerService {
 		});
 
 		serverAdapter.setBasePath(bullBoardPath);
-		(fastify.register as any)(serverAdapter.registerPlugin(), { prefix: bullBoardPath });
+		fastify.register(async (dashboard) => {
+			dashboard.addHook('onRequest', async (request, reply) => {
+				const token = request.cookies.token;
+				if (token == null) return reply.code(401).send('login required');
+				const user = await this.usersRepository.findOneBy({ token });
+				if (user == null || !await this.roleService.isAdministrator(user)) {
+					return reply.code(403).send('access denied');
+				}
+			});
+			await dashboard.register(serverAdapter.registerPlugin());
+		}, { prefix: bullBoardPath });
 		//#endregion
 
 		fastify.register(fastifyView, {
@@ -541,19 +528,20 @@ export class ClientServerService {
 		});
 
 		fastify.setErrorHandler(async (error, request, reply) => {
+			const err = error instanceof Error ? error : new Error(String(error));
 			const errId = randomUUID();
-			this.clientLoggerService.logger.error(`Internal error occured in ${request.routerPath}: ${error.message}`, {
-				path: request.routerPath,
+			this.clientLoggerService.logger.error(`Internal error occurred in ${request.routeOptions.url}: ${err.message}`, {
+				path: request.routeOptions.url,
 				params: request.params,
 				query: request.query,
-				code: error.name,
-				stack: error.stack,
+				code: err.name,
+				stack: err.stack,
 				id: errId,
 			});
 			reply.code(500);
 			reply.header('Cache-Control', 'max-age=10, must-revalidate');
 			return await reply.view('error', {
-				code: error.code,
+				code: 'code' in err ? err.code : undefined,
 				id: errId,
 			});
 		});
