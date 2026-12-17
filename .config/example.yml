@@ -206,8 +206,8 @@ signToActivityPubGet: true
 # disabled while a reverse proxy is in front, every request looks like it comes
 # from the proxy, and per-IP rate limits (including signin) then apply to all
 # users at once.
-# Accepts true/false, a number of trusted hops, or a list of trusted proxy
-# addresses / CIDR ranges.
+# Accepts true/false, a trusted proxy IP address or CIDR range, or a list of
+# trusted addresses and ranges. Replace numeric hop counts with proxy addresses.
 #trustProxy: false
 
 # Upload or download file size limits (bytes)
