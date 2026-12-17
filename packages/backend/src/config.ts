@@ -119,6 +119,7 @@ export type Mixin = {
 	driveUrl: string;
 	userAgent: string;
 	clientEntry: string;
+	clientCss: string[];
 	clientManifestExists: boolean;
 	mediaProxy: string;
 	externalMediaProxyEnabled: boolean;
@@ -147,6 +148,47 @@ const path = process.env.MISSKEY_CONFIG_YML
 		? resolve(dir, 'test.yml')
 		: resolve(dir, 'default.yml');
 
+/**
+ * Collect every stylesheet that the client entry pulls in through its *static*
+ * import graph.
+ *
+ * Vite 6 no longer merges those styles into the entry's own CSS file the way
+ * Vite 4 did: it emits them as separate files attached to the imported chunks.
+ * `clientEntry.css` therefore only lists the entry's own sheet, and anything
+ * emitted for a statically imported chunk would never be linked from the HTML —
+ * the chunk's JS is not loaded through `__vitePreload`, so nothing injects it.
+ *
+ * Walking the graph here keeps those styles in the initial document, which is
+ * what they were before the Vite 6 upgrade.
+ */
+function collectClientCss(clientManifest: Record<string, { file?: string; css?: string[]; imports?: string[] }>): string[] {
+	const entry = clientManifest['src/_boot_.ts'];
+	if (entry == null) return [];
+
+	const byFile = new Map<string, { file?: string; css?: string[]; imports?: string[] }>();
+	for (const chunk of Object.values(clientManifest)) {
+		if (chunk.file != null) byFile.set(chunk.file, chunk);
+	}
+
+	const css = new Set<string>(entry.css ?? []);
+	const seen = new Set<string>();
+	const queue = (entry.imports ?? []).map(importName => importName.replace(/^_/, ''));
+
+	while (queue.length > 0) {
+		const file = queue.shift()!;
+		if (seen.has(file)) continue;
+		seen.add(file);
+
+		const chunk = byFile.get(file);
+		if (chunk == null) continue;
+
+		for (const href of chunk.css ?? []) css.add(href);
+		for (const importName of chunk.imports ?? []) queue.push(importName.replace(/^_/, ''));
+	}
+
+	return [...css];
+}
+
 export function loadConfig() {
 	const meta = JSON.parse(fs.readFileSync(`${_dirname}/../../../built/meta.json`, 'utf-8'));
 	const clientManifestExists = fs.existsSync(_dirname + '/../../../built/_vite_/manifest.json');
@@ -174,6 +216,7 @@ export function loadConfig() {
 	mixin.driveUrl = `${mixin.scheme}://${mixin.host}/files`;
 	mixin.userAgent = `Misskey/${meta.version} (${config.url})`;
 	mixin.clientEntry = clientManifest['src/_boot_.ts'];
+	mixin.clientCss = collectClientCss(clientManifest);
 	mixin.clientManifestExists = clientManifestExists;
 
 	const externalMediaProxy = config.mediaProxy ?

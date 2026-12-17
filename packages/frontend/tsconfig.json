@@ -33,12 +33,14 @@
 			"node_modules"
 		],
 		"types": [
+			"node",
 			"vite/client",
 			"reactivity-transform/macros-global"
 		],
 		"lib": [
 			"esnext",
-			"dom"
+			"dom",
+			"dom.iterable"
 		],
 		"jsx": "preserve"
 	},

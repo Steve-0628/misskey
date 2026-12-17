@@ -155,11 +155,18 @@ export function getConfig(): UserConfig {
 
 		test: {
 			environment: 'happy-dom',
-			deps: {
-				inline: [
-					// XXX: misskey-dev/browser-image-resizer has no "type": "module"
-					'browser-image-resizer',
-				],
+			server: {
+				deps: {
+					inline: [
+						// XXX: misskey-dev/browser-image-resizer has no "type": "module"
+						'browser-image-resizer',
+					],
+					// Load the shared `locales` package through Node's own loader instead of
+					// Vite's transform pipeline. Vite rewrites `import.meta.url` to an `@fs`
+					// http(s) URL, which makes `fs.readFileSync(new URL(...))` throw
+					// "The URL must be of scheme file".
+					external: [/[\\/]locales[\\/]/],
+				},
 			},
 		},
 	};

@@ -11,9 +11,11 @@ describe('draw-blurhash worker', () => {
 
 	beforeEach(() => {
 		// Mock OffscreenCanvas
-		global.OffscreenCanvas = vi.fn().mockImplementation(() => ({
-			transferToImageBitmap: vi.fn().mockReturnValue({}),
-		})) as any;
+		// Must be a real class: the worker does `new OffscreenCanvas(...)`, and an arrow
+		// function (which `vi.fn().mockImplementation(() => ...)` produces) is not a constructor.
+		global.OffscreenCanvas = class {
+			transferToImageBitmap = vi.fn().mockReturnValue({});
+		} as any;
 
 		// Mock global worker scope
 		postMessageSpy = vi.fn();

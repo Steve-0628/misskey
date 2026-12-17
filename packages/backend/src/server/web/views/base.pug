@@ -41,8 +41,8 @@ html
 		if !config.clientManifestExists
 				script(type="module" src="/vite/@vite/client")
 
-		if Array.isArray(clientEntry.css)
-			each href in clientEntry.css
+		if Array.isArray(config.clientCss)
+			each href in config.clientCss
 				link(rel='stylesheet' href=`/vite/${href}`)
 
 		title
