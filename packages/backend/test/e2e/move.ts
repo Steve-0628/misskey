@@ -2,11 +2,12 @@ process.env.NODE_ENV = 'test';
 
 import * as assert from 'assert';
 import { loadConfig } from '@/config.js';
-import { User, UsersRepository } from '@/models/index.js';
+import { DI } from '@/di-symbols.js';
 import { jobQueue } from '@/boot/common.js';
 import { secureRndstr } from '@/misc/secure-rndstr.js';
-import { uploadFile, signup, startServer, initTestDb, api, sleep, successfulApiCall } from '../utils.js';
+import { uploadFile, signup, startServer, api, sleep, successfulApiCall } from '../utils.js';
 import type { INestApplicationContext } from '@nestjs/common';
+import type { UsersRepository } from '@/models/index.js';
 import type * as misskey from 'misskey-js';
 
 describe('Account Move', () => {
@@ -29,7 +30,7 @@ describe('Account Move', () => {
 		jq = await jobQueue();
 		const config = loadConfig();
 		url = new URL(config.url);
-		const connection = await initTestDb(false);
+		Users = app.get<UsersRepository>(DI.usersRepository);
 		root = await signup({ username: 'root' });
 		alice = await signup({ username: 'alice' });
 		bob = await signup({ username: 'bob' });
@@ -37,7 +38,6 @@ describe('Account Move', () => {
 		dave = await signup({ username: 'dave' });
 		eve = await signup({ username: 'eve' });
 		frank = await signup({ username: 'frank' });
-		Users = connection.getRepository(User);
 	}, 1000 * 60 * 2);
 
 	afterAll(async () => {
