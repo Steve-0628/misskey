@@ -64,11 +64,16 @@ export class ServerService implements OnApplicationShutdown {
 
 	@bindThis
 	public async launch() {
+		const { trustProxy } = this.config;
+		if (typeof trustProxy === 'number' && trustProxy !== 0) {
+			this.logger.warn('Numeric trustProxy is disabled. Configure the IP addresses or CIDR ranges of your reverse proxies to trust forwarded headers.');
+		}
+
 		const fastify = Fastify({
 			// Disabling this by default stops clients from spoofing their address
 			// via X-Forwarded-For to evade per-IP rate limiting. Instances that
 			// sit behind a reverse proxy they control can opt back in.
-			trustProxy: this.config.trustProxy ?? false,
+			trustProxy: typeof trustProxy === 'number' ? false : trustProxy ?? false,
 			logger: !['production', 'test'].includes(process.env.NODE_ENV ?? ''),
 		});
 		this.#fastify = fastify;
@@ -140,10 +145,7 @@ export class ServerService implements OnApplicationShutdown {
 				if ('static' in request.query) url.searchParams.set('static', '1');
 			}
 
-			return await reply.redirect(
-				301,
-				url.toString(),
-			);
+			return reply.redirect(url.toString(), 301);
 		});
 
 		fastify.get<{ Params: { acct: string } }>('/avatar/@:acct', async (request, reply) => {
@@ -223,20 +225,18 @@ export class ServerService implements OnApplicationShutdown {
 			}
 		});
 
-		if (this.config.socket) {
-			if (fs.existsSync(this.config.socket)) {
-				fs.unlinkSync(this.config.socket);
+		const socket = this.config.socket;
+		if (socket) {
+			if (fs.existsSync(socket)) {
+				fs.unlinkSync(socket);
 			}
-			fastify.listen({ path: this.config.socket }, (err, address) => {
-				if (this.config.chmodSocket) {
-					fs.chmodSync(this.config.socket!, this.config.chmodSocket);
-				}
-			});
+			await fastify.listen({ path: socket });
+			if (this.config.chmodSocket) {
+				fs.chmodSync(socket, this.config.chmodSocket);
+			}
 		} else {
-			fastify.listen({ port: this.config.port, host: '0.0.0.0' });
+			await fastify.listen({ port: this.config.port, host: '0.0.0.0' });
 		}
-
-		await fastify.ready();
 	}
 
 	@bindThis

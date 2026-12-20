@@ -1,7 +1,7 @@
 process.env.NODE_ENV = 'test';
 
 import * as assert from 'assert';
-import { signup, api, startServer, successfulApiCall, failedApiCall, uploadFile, waitFire, connectStream } from '../utils.js';
+import { signup, api, startServer, successfulApiCall, failedApiCall, uploadFile, waitFire, connectStream, cookie, simpleGet } from '../utils.js';
 import type { INestApplicationContext } from '@nestjs/common';
 import type * as misskey from 'misskey-js';
 import { IncomingMessage } from 'http';
@@ -21,6 +21,24 @@ describe('API', () => {
 
 	afterAll(async () => {
 		await app.close();
+	});
+
+	describe('Queue dashboard', () => {
+		test('requires a session', async () => {
+			const response = await simpleGet('/queue/');
+			assert.strictEqual(response.status, 401);
+		});
+
+		test('requires an administrator', async () => {
+			const response = await simpleGet('/queue/', 'text/html', cookie(bob));
+			assert.strictEqual(response.status, 403);
+		});
+
+		test('serves the dashboard to an administrator', async () => {
+			const response = await simpleGet('/queue/', 'text/html', cookie(alice));
+			assert.strictEqual(response.status, 200);
+			assert.match(response.type ?? '', /^text\/html/);
+		});
 	});
 
 	describe('General validation', () => {
