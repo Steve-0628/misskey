@@ -788,8 +788,8 @@ importers:
         specifier: 2.1.1
         version: 2.1.1(chart.js@4.6.1)
       chartjs-plugin-gradient:
-        specifier: 0.6.1
-        version: 0.6.1(chart.js@4.6.1)
+        specifier: 0.8.2
+        version: 0.8.2(chart.js@4.6.1)
       chartjs-plugin-zoom:
         specifier: 2.2.0
         version: 2.2.0(chart.js@4.6.1)
@@ -1033,7 +1033,7 @@ importers:
         version: 2.1.5(supports-color@5.5.0)
       summaly:
         specifier: github:misskey-dev/summaly
-        version: '@misskey-dev/summaly@https://codeload.github.com/misskey-dev/summaly/tar.gz/24fb951c5add9c6b1fd6f180da11bab064b803a1(fastify@5.12.10)'
+        version: '@misskey-dev/summaly@https://codeload.github.com/misskey-dev/summaly/tar.gz/ce92b383fb918d78bcb7580c6f014429a07eb2d7(fastify@5.12.10)'
       vite:
         specifier: 6.4.6
         version: 6.4.6(@types/node@24.19.2)(jiti@2.7.0)(sass@1.107.0)(terser@5.51.2)
@@ -2121,9 +2121,9 @@ packages:
   '@microsoft/tsdoc@0.17.1':
     resolution: {integrity: sha512-VHyYyyoH63jFoO3shpw9Zfijk5v/9p/VrClW35z0/q6ooK7sSmxpzOkS4iZPxs3vO4XtBW4H38HRAKkAMIK7DA==}
 
-  '@misskey-dev/summaly@https://codeload.github.com/misskey-dev/summaly/tar.gz/24fb951c5add9c6b1fd6f180da11bab064b803a1':
-    resolution: {gitHosted: true, integrity: sha512-gjJ/JeUcHXsyrrMYoXlBaHz+Uj5uhthrjNT3OzuPuX/FgQo9y3KHzlPDcmuIkqbAE2yoRzz1W2vOPTwV49VY3w==, tarball: https://codeload.github.com/misskey-dev/summaly/tar.gz/24fb951c5add9c6b1fd6f180da11bab064b803a1}
-    version: 6.0.0
+  '@misskey-dev/summaly@https://codeload.github.com/misskey-dev/summaly/tar.gz/ce92b383fb918d78bcb7580c6f014429a07eb2d7':
+    resolution: {gitHosted: true, integrity: sha512-ucpWJYPpjc8fsvNGAeln/T+5LtFjzV3E09HENXg1YQO3Q7QlqZFIaA+AHodjnMajaIUYeI3L5gjrAoLRgC900Q==, tarball: https://codeload.github.com/misskey-dev/summaly/tar.gz/ce92b383fb918d78bcb7580c6f014429a07eb2d7}
+    version: 6.1.0
     engines: {node: ^22.22.2 || ^24.17.0 || >=26.4.0}
     peerDependencies:
       fastify: ^5.0.0
@@ -4450,6 +4450,9 @@ packages:
   chardet@2.2.0:
     resolution: {integrity: sha512-rddelWYNPRrXq6PtNEN2S3f6t9ILzvqaN5pVgi4kqt9jHQaXIial9PznB5iSPVlQSLNaaH22ItWz3EJtQ10+OA==}
 
+  chardet@2.2.3:
+    resolution: {integrity: sha512-UB6D/2JZKb4nm80yAIxutimuzzAVbujZSxxjMHhNI3OlLItLAfbiBat/ueMage7BPXDeif9GEf36B5XJaULCrg==}
+
   chart.js@4.6.1:
     resolution: {integrity: sha512-hJyniucsFmq//EvXYvJ6c6mahPoI3kaxdjVH8awTaJ/fDNWeSqqqArixMJWkWNN6fcYvPU3HneSANFNYtRi61g==}
     engines: {pnpm: '>=8'}
@@ -4465,8 +4468,8 @@ packages:
     peerDependencies:
       chart.js: '>=3.0.0'
 
-  chartjs-plugin-gradient@0.6.1:
-    resolution: {integrity: sha512-TGHNIh8KqQMLdb+UfY80cBHYRyOC47eeokmgkeajRdKGbFt462lJiyiq4ZJ25fiM7BGsmzoBLhmVyEw4B3gQxw==}
+  chartjs-plugin-gradient@0.8.2:
+    resolution: {integrity: sha512-jFaFad+NWgIHkCvmc3n/EUi0CcB3k98q3BAGuGkFVuw8303bEyXxtwOoVWjjwZJC6tC7kKBoa36e/+ELzLE9mQ==}
     peerDependencies:
       chart.js: '>=2.6.0'
 
@@ -6058,8 +6061,8 @@ packages:
   html-entities@2.3.2:
     resolution: {integrity: sha512-c3Ab/url5ksaT0WyleslpBEthOzWhrjQbg75y7XUsfSzi3Dgzt0l8w5e7DylRn15MTlMMD58dTfzddNS2kcAjQ==}
 
-  html-entities@2.6.0:
-    resolution: {integrity: sha512-kig+rMn/QOVRvr7c86gQ8lWXq+Hkv6CbAH1hLu+RG338StTpE8Z0b44SDVaqVu7HGKf27frdmUYEs9hTUX/cLQ==}
+  html-entities@2.6.3:
+    resolution: {integrity: sha512-48AzGsAcrhfx/6AUGaUYo80i3LGMIJdKobWL1A2LUv7jA+aFy/bL+9cMppN0ovSWDuqqZkKp43p1elFE68EH9g==}
 
   html-escaper@2.0.2:
     resolution: {integrity: sha512-H2iMtd0I4Mt5eYiapRdIDjp+XzelXQ0tFE4JS7YFwFevXXMmOp9myNrUvCg0D6ws8iqkRPBfKHgbwig1SmlLfg==}
@@ -11679,10 +11682,10 @@ snapshots:
 
   '@microsoft/tsdoc@0.17.1': {}
 
-  '@misskey-dev/summaly@https://codeload.github.com/misskey-dev/summaly/tar.gz/24fb951c5add9c6b1fd6f180da11bab064b803a1(fastify@5.12.10)':
+  '@misskey-dev/summaly@https://codeload.github.com/misskey-dev/summaly/tar.gz/ce92b383fb918d78bcb7580c6f014429a07eb2d7(fastify@5.12.10)':
     dependencies:
-      chardet: 2.2.0
-      html-entities: 2.6.0
+      chardet: 2.2.3
+      html-entities: 2.6.3
       htmlparser2: 12.0.0
       ipaddr.js: 2.5.0
     optionalDependencies:
@@ -14190,6 +14193,8 @@ snapshots:
 
   chardet@2.2.0: {}
 
+  chardet@2.2.3: {}
+
   chart.js@4.6.1:
     dependencies:
       '@kurkle/color': 0.3.4
@@ -14203,7 +14208,7 @@ snapshots:
     dependencies:
       chart.js: 4.6.1
 
-  chartjs-plugin-gradient@0.6.1(chart.js@4.6.1):
+  chartjs-plugin-gradient@0.8.2(chart.js@4.6.1):
     dependencies:
       chart.js: 4.6.1
 
@@ -16307,7 +16312,7 @@ snapshots:
 
   html-entities@2.3.2: {}
 
-  html-entities@2.6.0: {}
+  html-entities@2.6.3: {}
 
   html-escaper@2.0.2: {}
 
